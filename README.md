@@ -1,10 +1,10 @@
-# MyTelkomsel: Prototipe Alur Beli Paket (PRD Only)
+# Demo Alur Pembelian Paket Data — Prototipe Akademik
 
 | | |
 |---|---|
 | **Mode** | PRD Only (tanpa UX Skill) |
-| **Versi** | 0.3.0 |
-| **Pemilik** | Kurnia Nurhajijah (NIM 202310370311260) |
+| **Versi** | 0.4.0 |
+| **Pemilik** | Proyek akademik |
 | **Mata kuliah** | Rekayasa Interaksi (UX) |
 | **Status** | Prototipe untuk presentasi progres |
 
@@ -12,9 +12,9 @@ Repo ini berisi PRD (file ini), `CHANGELOG.md`, dan source code prototipe (`inde
 
 ## 1. Ringkasan
 
-Prototipe web untuk alur **Beli Paket** di aplikasi MyTelkomsel. Fokusnya satu masalah: pengguna sering tidak yakin bahwa verifikasi dan pembayaran paket data sudah berhasil. Dokumen ini adalah PRD kebutuhan UX yang disusun dari hasil riset Worksheet 1, 3, 5, 6, 7, 8, dan 9 pada mata kuliah Rekayasa Interaksi (UX).
+Prototipe web independen untuk mendemonstrasikan alur **pembelian paket data**. Fokusnya satu masalah: pengguna sering tidak yakin bahwa verifikasi dan pembayaran paket data sudah berhasil. Dokumen ini adalah PRD kebutuhan UX yang disusun dari hasil riset Worksheet 1, 3, 5, 6, 7, 8, dan 9 pada mata kuliah Rekayasa Interaksi (UX).
 
-Catatan: ini prototipe pembelajaran dengan data contoh, bukan aplikasi resmi Telkomsel.
+**Pemberitahuan penting:** Ini adalah prototipe akademik independen, bukan aplikasi atau layanan resmi Telkomsel, dan tidak berafiliasi, disponsori, atau didukung oleh Telkomsel. Nama paket, harga, status, dan seluruh transaksi adalah data fiktif untuk demonstrasi. Tidak ada verifikasi nomor, OTP, kata sandi, detail kartu, atau pembayaran sungguhan.
 
 ## 2. Latar Belakang dan Masalah
 
@@ -28,7 +28,7 @@ Titik terberat (Moment of Truth) di User Journey: tahap **Memastikan transaksi b
 
 ## 3. Pengguna Target
 
-**Persona: Naira**, mahasiswa 22 tahun, pelanggan Telkomsel prabayar, memakai MyTelkomsel sekitar 2 sampai 4 tahun dan membeli paket 1 sampai 3 kali per bulan. Teliti membandingkan kuota dan harga, dan butuh kepastian bahwa transaksinya berhasil.
+**Persona: Naira**, mahasiswa 22 tahun, pengguna layanan seluler prabayar, membeli paket data 1 sampai 3 kali per bulan. Teliti membandingkan kuota dan harga, dan butuh kepastian bahwa transaksinya berhasil.
 
 - **Tujuan:** membeli paket yang sesuai dengan cepat; memastikan verifikasi dan pembayaran berhasil tanpa ragu.
 - **Pain point:** konfirmasi tidak langsung terlihat; verifikasi ulang membingungkan; harus membuka menu lain untuk memastikan hasil.
@@ -41,7 +41,7 @@ Dasar data: observasi 3 responden mahasiswa prabayar (21 sampai 22 tahun). Belum
 **Tujuan**
 
 1. Pengguna yakin transaksinya berhasil tanpa mencari bukti ke menu lain.
-2. Pengguna paham apa yang sedang terjadi di setiap langkah (verifikasi, pembayaran, hasil).
+2. Pengguna paham apa yang sedang terjadi di setiap langkah (konfirmasi simulasi, simulasi pembayaran, hasil).
 
 **Non-goals**
 
@@ -78,7 +78,7 @@ Prioritas ditentukan dari jumlah responden yang mengalami, tingkat dampak pada t
 │   ├── Mode Hemat Data (alternatif, perlu validasi)
 │   ├── 1. Daftar Paket
 │   ├── 2. Bandingkan Paket
-│   ├── 3. Verifikasi Nomor (alasan verifikasi ulang)
+│   ├── 3. Konfirmasi Simulasi (penjelasan tahapan, tanpa verifikasi nyata)
 │   ├── 4. Pembayaran (status diproses)
 │   └── 5. Konfirmasi Hasil
 │       ├── Lihat Riwayat -> Detail Transaksi
@@ -99,8 +99,8 @@ Prioritas ditentukan dari jumlah responden yang mengalami, tingkat dampak pada t
 | Beranda | Sisa kuota (GB), tombol Beli Paket, kartu Status Terakhir (status, tombol Lihat detail), toggle Mode Hemat Data. | UX-01, 06, 07, 08 |
 | Daftar Paket | 4 paket contoh (kuota, harga, masa aktif). Tombol Pilih dan Bandingkan; maksimal 2 paket untuk dibandingkan. | UX-05 |
 | Bandingkan Paket | Tabel dua paket: kuota, harga, masa aktif, harga per GB. Tombol memilih salah satu. | UX-05 |
-| Verifikasi Nomor | Nomor tersamar. Tombol Verifikasi lalu panel verifikasi ulang berisi alasan dan keterangan pembelian belum diproses. | UX-03 |
-| Pembayaran | Ringkasan pesanan, metode (Pulsa, E-wallet, Transfer bank), tombol Bayar, pilihan demo "simulasikan transaksi gagal". Setelah Bayar tampil status diproses. | UX-02 |
+| Konfirmasi Simulasi | Penjelasan tahapan konfirmasi sebagai demonstrasi antarmuka; tidak meminta nomor atau OTP. | UX-03 |
+| Simulasi Pembayaran | Ringkasan pesanan, pilihan metode contoh yang tidak terhubung, tombol menjalankan simulasi, dan pilihan menampilkan hasil gagal. Tidak ada pembayaran atau penagihan nyata. | UX-02 |
 | Konfirmasi Hasil | Status berhasil atau gagal, detail transaksi, tombol Lihat Riwayat dan Kembali ke Beranda. Jika gagal: pesan jelas dan tombol Bantuan. | UX-01, 04 |
 | Riwayat Transaksi | Daftar transaksi terbaru di atas, filter status dan tanggal, tombol Lihat detail. | UX-04 |
 | Detail Transaksi | Status, paket, harga, waktu, ID transaksi. | UX-04 |
@@ -109,15 +109,16 @@ Prioritas ditentukan dari jumlah responden yang mengalami, tingkat dampak pada t
 ## 8. Navigasi
 
 - Menu utama tetap di bawah layar: **Beranda, Beli Paket, Riwayat Transaksi, Bantuan** (empat menu).
-- Alur Beli Paket berurutan (daftar, bandingkan, verifikasi, pembayaran, konfirmasi).
+- Alur Beli Paket berurutan (daftar, bandingkan, konfirmasi simulasi, simulasi pembayaran, konfirmasi).
 - Kedalaman maksimal tiga tingkat; tombol kembali tersedia di langkah alur.
 - Pintasan: tombol Lihat Riwayat di Konfirmasi Hasil dan Status Terakhir di Beranda membuka Detail Transaksi.
 
 ## 9. Data dan Batasan Teknis
 
 - Aplikasi web statis satu file (`index.html`), HTML, CSS, dan JavaScript murni tanpa build step.
-- Data paket dan nomor adalah data contoh. Riwayat dan sisa kuota disimpan di `localStorage` browser.
-- Tidak ada backend, pembayaran sungguhan, atau data pengguna nyata.
+- Data paket dan status adalah data contoh. Tidak ada nomor telepon pengguna yang dikumpulkan. Riwayat simulasi dan sisa kuota disimpan secara lokal di `localStorage` browser.
+- Tidak ada backend, integrasi operator, verifikasi nomor, OTP, pengumpulan kredensial, pembayaran sungguhan, atau data pengguna nyata.
+- Jangan memasukkan informasi pribadi atau data pembayaran ke prototipe ini.
 - Bahasa antarmuka: Bahasa Indonesia. Tampilan mobile first (lebar maksimal 430 px).
 
 ## Struktur Repo
@@ -131,7 +132,7 @@ mytelkomsel-prd-only/
 
 ## Pengujian dan Metrik
 
-Diuji lewat usability test dengan 3 pengguna (mahasiswa prabayar) pada skenario: beli paket, verifikasi, bayar, lalu pastikan transaksi berhasil.
+Diuji lewat usability test dengan 3 pengguna (mahasiswa prabayar) pada skenario: pilih paket, baca penjelasan konfirmasi simulasi, jalankan simulasi pembayaran, lalu periksa hasil simulasi.
 
 - UX-01: 3 dari 3 pengguna dapat memastikan transaksi berhasil hanya dari layar setelah pembayaran.
 - UX-02: pengguna dapat menyebutkan status pembayaran saat proses berjalan tanpa mengulang pembayaran.
@@ -156,6 +157,8 @@ Jalankan lokal: buka `index.html` di browser (tidak perlu instalasi).
 Deploy dengan GitHub Pages: **Settings, Pages, Deploy from a branch, branch `main`, folder `/ (root)`**, lalu simpan. Setelah selesai, tulis tautannya di bawah.
 
 - Demo: https://kurniaa13.github.io/mytelkomsel-prd-only/
+
+**Catatan keamanan:** Jika browser menampilkan peringatan keamanan, jangan meminta pengunjung mengabaikannya. Periksa dan perbaiki seluruh konten terlebih dahulu, lalu ajukan peninjauan melalui Google Safe Browsing. Perubahan kode tidak menjamin peringatan langsung dicabut.
 
 ## Sumber
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prototipe Beli Paket MyTelkomsel (PRD Only)</title>
+<title>Demo Alur Pembelian Paket Data — Prototipe Akademik</title>
 <style>
 :root{--red:#e60012;--ink:#1a1a1a;--mut:#666;--bg:#f4f5f7;--ok:#0a7d33;--err:#b3261e}
 *{box-sizing:border-box}
@@ -25,6 +25,8 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 @keyframes s{to{transform:rotate(360deg)}}
 .hemat .sp{animation:none}
 .demo{font-size:13px;color:var(--mut)}
+.notice{background:#fff4d6;border:1px solid #e4c66b;color:#493b12;border-radius:10px;padding:10px 12px;margin:0 0 12px;font-size:13px}
+.notice strong{display:block;margin-bottom:3px}
 select{font-size:15px;padding:6px}
 </style>
 </head>
@@ -47,12 +49,12 @@ const NAV=[['beranda','Beranda'],['paket','Beli Paket'],['riwayat','Riwayat Tran
 const FLOW=['paket','banding','verif','bayar','proses','konfirmasi'];
 function V(){
  const v=S.view;
- if(v==='beranda')return `<h1>MyTelkomsel</h1>
+ if(v==='beranda')return `<h1>Demo Pembelian Paket Data</h1>
  <div class="card"><div>Sisa kuota</div><h2>${S.kuota.toFixed(1)} GB</h2></div>
  <button class="btn" data-a="go" data-v="paket">Beli Paket</button>
  <div class="card" style="margin-top:12px"><b>Status transaksi terakhir</b>${S.hist[0]?`<div class="row"><span>${S.hist[0].paket}</span>${chip(S.hist[0].status)}</div><button class="btn sec" data-a="det" data-i="0">Lihat detail</button>`:'<p>Belum ada transaksi.</p>'}</div>
  <label class="card row"><span>Mode Hemat Data</span><input type="checkbox" data-a="hemat" ${S.hemat?'checked':''}></label>
- <p class="demo">Prototipe dengan data contoh, bukan aplikasi resmi Telkomsel.</p>`;
+ <p class="demo">Prototipe akademik independen. Tidak berafiliasi, disponsori, atau didukung oleh Telkomsel. Seluruh paket, harga, nomor, dan transaksi adalah data simulasi.</p>`;
  if(v==='paket')return `<h1>Pilih Paket</h1>${PK.map(p=>`<div class="card"><div class="row"><b>${p.n}</b><b>${rp(p.h)}</b></div><div class="demo">Masa aktif ${p.d}</div>
  <button class="btn" data-a="pick" data-id="${p.id}">Pilih paket</button>
  <button class="btn sec" data-a="cmp" data-id="${p.id}">${S.cmp.includes(p.id)?'Dipilih untuk dibandingkan ✓':'Bandingkan'}</button></div>`).join('')}
@@ -62,14 +64,14 @@ function V(){
  <tr><td>Masa aktif</td><td>${a.d}</td><td>${b.d}</td></tr><tr><td>Per GB</td><td>${rp(Math.round(a.h/a.gb))}</td><td>${rp(Math.round(b.h/b.gb))}</td></tr></table></div>
  <button class="btn" data-a="pick" data-id="${a.id}">Pilih ${a.n}</button><button class="btn" data-a="pick" data-id="${b.id}">Pilih ${b.n}</button>
  <button class="btn sec" data-a="go" data-v="paket">Kembali ke daftar paket</button>`}
- if(v==='verif')return `<h1>Verifikasi Nomor</h1><div class="card"><p>Nomor: 0812-****-1234</p>${S.vstep===0?
- `<p>Kami perlu memastikan nomor ini milik kamu sebelum pembayaran.</p><button class="btn" data-a="v1">Verifikasi</button>`:
- `<p><b>Diminta verifikasi ulang.</b></p><p>Alasan: demi keamanan, pembelian perlu dikonfirmasi sekali lagi. Pembelian kamu belum diproses sampai langkah ini selesai.</p><button class="btn" data-a="v2">Konfirmasi dan lanjut</button>`}</div>`;
- if(v==='bayar')return `<h1>Pembayaran</h1><div class="card"><div class="row"><span>${S.sel.n}</span><b>${rp(S.sel.h)}</b></div></div>
- <div class="card"><b>Metode bayar</b><p><label><input type="radio" name="m" checked> Pulsa</label></p><p><label><input type="radio" name="m"> E-wallet</label></p><p><label><input type="radio" name="m"> Transfer bank</label></p></div>
- <label class="demo"><input type="checkbox" data-a="fail" ${S.fail?'checked':''}> Simulasikan transaksi gagal (demo)</label>
- <button class="btn" data-a="pay">Bayar ${rp(S.sel.h)}</button>`;
- if(v==='proses')return `<h1>Pembayaran diproses</h1><div class="card" style="text-align:center"><div class="sp"></div><p>Pembayaran sedang diproses. Mohon tunggu sebentar dan jangan tutup halaman ini.</p></div>`;
+ if(v==='verif')return `<h1>Konfirmasi Simulasi</h1><div class="card"><p><b>Tahap demonstrasi alur</b></p>${S.vstep===0?
+ `<p>Dalam aplikasi nyata, layanan dapat meminta konfirmasi kepemilikan nomor. Prototipe ini tidak memeriksa nomor dan tidak mengirim kode verifikasi.</p><button class="btn" data-a="v1">Lihat penjelasan</button>`:
+ `<p><b>Simulasi konfirmasi ulang</b></p><p>Ini hanya demonstrasi tampilan. Tidak ada nomor telepon, OTP, kata sandi, atau data pribadi yang diminta maupun dikirim. Pembelian contoh belum diproses sampai kamu melanjutkan simulasi.</p><button class="btn" data-a="v2">Lanjut ke simulasi pembayaran</button>`}</div>`;
+ if(v==='bayar')return `<h1>Simulasi Pembayaran</h1><div class="notice"><strong>SIMULASI — BUKAN PEMBAYARAN SUNGGUHAN</strong>Jangan masukkan nomor rekening, detail kartu, PIN, OTP, kata sandi, atau informasi pembayaran apa pun. Tidak ada dana yang ditagihkan.</div><div class="card"><div class="row"><span>${S.sel.n}</span><b>${rp(S.sel.h)}</b></div></div>
+ <div class="card"><b>Contoh metode (tidak terhubung)</b><p><label><input type="radio" name="m" checked> Pulsa (simulasi)</label></p><p><label><input type="radio" name="m"> E-wallet (simulasi)</label></p><p><label><input type="radio" name="m"> Transfer bank (simulasi)</label></p></div>
+ <label class="demo"><input type="checkbox" data-a="fail" ${S.fail?'checked':''}> Tampilkan contoh hasil gagal</label>
+ <button class="btn" data-a="pay">Jalankan simulasi ${rp(S.sel.h)}</button>`;
+ if(v==='proses')return `<h1>Simulasi sedang berjalan</h1><div class="notice"><strong>INI BUKAN TRANSAKSI NYATA</strong>Status berikut dibuat secara lokal untuk demonstrasi antarmuka.</div><div class="card" style="text-align:center"><div class="sp"></div><p>Contoh status sedang diproses. Hasil simulasi akan tampil otomatis.</p></div>`;
  if(v==='konfirmasi'){const t=S.hist[0],ok=t.status==='Berhasil';return `<h1>${ok?'Pembelian berhasil':'Pembayaran gagal'}</h1><div class="card">${chip(t.status)}${D(t)}</div>
  ${ok?'':'<p>Pembayaran belum berhasil. Kamu bisa mencoba lagi atau membuka Bantuan.</p>'}
  <button class="btn" data-a="det" data-i="0">Lihat Riwayat</button>${ok?'':'<button class="btn sec" data-a="go" data-v="bantuan">Buka Bantuan</button>'}
@@ -80,11 +82,11 @@ function V(){
  ${L.length?L.map(([t,i])=>`<div class="card"><div class="row"><b>${t.paket}</b>${chip(t.status)}</div><div class="demo">${t.waktu}</div><button class="btn sec" data-a="det" data-i="${i}">Lihat detail</button></div>`).join(''):'<p>Belum ada transaksi yang cocok.</p>'}`}
  if(v==='detail'){const t=S.hist[S.cur];return `<h1>Detail Transaksi</h1><div class="card">${chip(t.status)}${D(t)}</div><button class="btn sec" data-a="go" data-v="riwayat">Kembali ke riwayat</button>`}
  if(v==='bantuan')return `<h1>Bantuan</h1><div class="card"><details><summary>Transaksi gagal atau tertunda</summary><p>Cek status di Riwayat Transaksi. Jika masih gagal, coba lakukan pembayaran lagi.</p></details>
- <details><summary>Kenapa diminta verifikasi ulang?</summary><p>Verifikasi ulang dipakai untuk keamanan. Pembelian baru diproses setelah verifikasi selesai.</p></details></div>`;
+ <details><summary>Apa arti konfirmasi simulasi?</summary><p>Ini hanya contoh tahapan antarmuka. Prototipe tidak memverifikasi nomor dan tidak meminta atau mengirim OTP maupun data pribadi.</p></details></div>`;
 }
 const D=t=>`<table><tr><td>Paket</td><td>${t.paket}</td></tr><tr><td>Harga</td><td>${rp(t.harga)}</td></tr><tr><td>Waktu</td><td>${t.waktu}</td></tr><tr><td>ID</td><td>${t.id}</td></tr></table>`;
 function R(){
- document.getElementById('app').innerHTML=V();
+ document.getElementById('app').innerHTML='<div class="notice"><strong>PROTOTIPE AKADEMIK / DEMO INDEPENDEN</strong>Bukan aplikasi atau layanan resmi Telkomsel. Tidak ada afiliasi dengan Telkomsel. Semua data dan transaksi hanya simulasi; jangan masukkan informasi pribadi atau pembayaran.</div>'+V();
  document.getElementById('app').className=S.hemat?'hemat':'';
  const on=FLOW.includes(S.view)?'paket':S.view==='detail'?'riwayat':S.view;
  document.getElementById('nav').innerHTML=NAV.map(([k,l])=>`<button data-a="go" data-v="${k}" class="${on===k?'on':''}">${l}</button>`).join('');

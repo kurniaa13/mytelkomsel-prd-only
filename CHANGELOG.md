@@ -25,3 +25,16 @@ Semua perubahan penting pada repo ini dicatat di sini. Format mengikuti [Keep a 
 ### Added
 - PRD awal: ringkasan masalah, persona Naira, tujuan, dan daftar kebutuhan UX-01 sampai UX-08 beserta prioritas dari Worksheet 8 (UX Requirements).
 
+
+
+## [0.4.0] - 2026-12-19
+
+### Changed
+- Mengubah identitas antarmuka menjadi demo pembelian paket data independen dan menambahkan pemberitahuan non-afiliasi yang terlihat.
+- Mengganti verifikasi nomor menjadi penjelasan simulasi tanpa nomor telepon atau OTP.
+- Memperjelas bahwa pilihan metode dan status pembayaran sepenuhnya simulasi dan tidak memproses dana.
+- Memperbarui dokumentasi batasan data dan tautan demo.
+
+### Security
+- Tidak ada kolom untuk password, OTP, detail kartu, PIN, atau data pembayaran.
+- Tidak ada backend atau pengiriman data ke layanan eksternal pada prototipe ini.
